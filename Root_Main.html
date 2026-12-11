@@ -10,7 +10,7 @@
 :root{
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
   color-scheme:light;
-  --page:#e9eee1; --ink:#1f2a1c; --muted:#56624f; --panel:#f6f8f1; --line:#c5cdb8; --accent:#3232f9; --focus:#1f2a1c;
+  --page:#e9eee1; --ink:#1f2a1c; --muted:#50505075; --panel:#f6f8f1; --line:#c5cdb8; --accent:#3232f9; --focus:#1f2a1c;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){color-scheme:dark;--page:#101710;--ink:#e8eedd;--muted:#a3b098;--panel:#18221a;--line:#2f3d2f;--accent:#3232f9;--focus:#e8eedd}
@@ -20,33 +20,112 @@
 /*This part is about the layout of the page*/
 html{height:100%}
 body{margin:0;min-height:100%;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-main{max-width:1000px;margin:0 auto;padding:28px 20px 48px}
+main{max-width:1280px;margin:0 auto;padding:28px 20px 48px}
+/* Font used for text */
 h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.1;margin:0 0 8px}
 .lede{margin:0 0 24px;color:var(--muted);max-width:56ch}
 .stage{display:grid;gap:24px;grid-template-columns:1fr;align-items:start}
-@media (min-width:820px){.stage{grid-template-columns:minmax(0,430px) minmax(0,1fr)}.panel{position:sticky;top:20px}}
+@media (min-width:820px){.stage{grid-template-columns:minmax(0,430px) minmax(0,1fr)}.panel{position:sticky; top:20px; max-height:calc(100vh - 40px); overflow-y:auto}}
 .plate{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#e4e7e8;max-width:520px}
 svg{display:block;width:100%;height:auto}
 /* This part of the code is about coloring when hovering*/
 .spot{cursor:pointer;outline:none}
 .spot .shape{fill:transparent;stroke:transparent;pointer-events:none;transition:fill .15s}
 .spot .hit{fill:transparent;stroke:transparent;stroke-width:36;stroke-linejoin:round}
-.spot:hover .shape{fill:color-mix(in srgb, var(--spot, var(--accent)) 35%, transparent)}
-.spot.active .shape{fill:color-mix(in srgb,var(--spot, var(--accent)) 50%,transparent);stroke:var(--spot, var(--accent));stroke-width:8}
+.spot:hover .shape{fill:color-mix(in srgb, var(--spot, var(--accent)) 50%, transparent)}
+.spot.active .shape{fill:color-mix(in srgb,var(--spot, var(--accent)) 65%,transparent);stroke:var(--spot, var(--accent));stroke-width:12}
 .spot:focus-visible .shape{stroke:var(--focus);stroke-width:7;stroke-dasharray:24 16}
 /*This is about the layout of the text boxes*/
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:24px;min-height:240px}
+/* Panel is the right text box */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:32px;min-height:420px}
 .panel h2{font-family:Georgia,serif;font-weight:500;font-size:1.65rem;line-height:1.15;margin:0 0 12px}
-.panel p{margin:0 0 14px;max-width:60ch}
+.panel p{margin:0 0 14px;max-width:75ch}
 .fact{border-left:3px solid var(--accent);padding-left:14px;color:var(--muted)}
 .hint{color:var(--muted)}
+/* Chips are the buttons, now they are only visible on phones*/
 .chips h3{font-size:.95rem;font-weight:600;margin:18px 0 8px}
 .chips div{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{font:inherit;font-size:.85rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer}
 .chips button:hover{border-color:var(--ink)}
 .chips button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .chips button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .chips, .list-hint{display:none}
+}
 @media (prefers-reduced-motion:reduce){.spot .shape{transition:none}}
+/* Style of the text bubbles */
+.plate{position:relative}
+.tooltip{
+  position:absolute; z-index:5; pointer-events:none;
+  background:var(--ink); color:var(--panel);
+  font-size:.85rem; line-height:1.3; white-space:nowrap;
+  padding:5px 10px; border-radius:4px;
+  border-left:4px solid var(--spot, var(--accent));
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+/* picture grid*/ 
+.gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin:0 0 16px}
+.gallery:empty{display:none}
+.panel figure{margin:0}
+.panel img{display:block; width:100%; height:auto; border-radius:4px}
+.panel figcaption{font-size:.85rem; color:var(--muted); margin-top:6px}
+/*This is about the footer of the page*/
+.site-footer{
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  margin-top:24px;
+}
+.site-footer__inner{
+  max-width:1000px; margin:0 auto; padding:28px 20px 16px;
+  display:grid; gap:24px 40px;
+  grid-template-columns:1fr;
+}
+@media (min-width:820px){
+  .site-footer__inner{grid-template-columns:minmax(0,1.4fr) auto auto; align-items:start}
+}
+.site-footer .about h2{
+  font-family:Georgia,"Times New Roman",serif; font-weight:500;
+  font-size:1.2rem; margin:0 0 8px;
+}
+.site-footer .about p{margin:0; color:var(--muted); max-width:60ch}
+.site-footer .brand{
+  display:flex; align-items:center; gap:12px;
+  color:var(--ink); text-decoration:none;
+  font-family:Georgia,"Times New Roman",serif; font-size:1.2rem;
+}
+.site-footer .brand img{display:block; height:44px; width:auto}
+.site-footer .contact{
+  display:flex; flex-direction:column; gap:6px;
+  font-style:normal; font-size:.95rem;
+}
+.site-footer .contact a{color:var(--muted); text-decoration:none}
+.site-footer .contact a:hover{color:var(--ink); text-decoration:underline}
+.site-footer a:focus-visible{outline:2px solid var(--focus); outline-offset:3px}
+.site-footer .legal{
+  max-width:1000px; margin:0 auto; padding:12px 20px 24px;
+  font-size:.85rem; color:var(--muted);
+  border-top:1px solid var(--line);
+}
+/*Animation pulsing*/
+@keyframes hint-pulse{
+  0%, 100% { fill:transparent; }
+  50%      { fill:color-mix(in srgb, var(--spot, var(--accent)) 55%, transparent); }
+}
+
+.plate.hint .spot .shape{
+  animation:hint-pulse 1.4s ease-in-out 3;      /* pulses 3 times */
+  animation-delay:calc(var(--i) * 0.15s);       /* each part starts a little later */
+}
+
+@media (prefers-reduced-motion:reduce){
+  .plate.hint .spot .shape{ animation:none; }
+}
+
+/* Design of the button to go to an extra page */
+.more{display:inline-block;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--spot,var(--accent));padding-bottom:1px}
+.more:hover{background:color-mix(in srgb,var(--spot,var(--accent)) 20%,transparent)}
+.more:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
 </style>
 </head>
 <body>
@@ -54,7 +133,7 @@ svg{display:block;width:100%;height:auto}
   <h1>Explore a seedling’s roots</h1>
   <p class="lede">Select a root, the stem or a leaf on the drawing to read about it.</p>
   <div class="stage">
-    <div class="plate">
+    <div class="plate hint">
       <svg viewBox="0 0 2414 3218" role="group" aria-label="Watercolour drawing of a seedling with leaves, a stem and a branching root system. Each part can be selected.">
 
         <!-- The drawing itself (its data is at the very bottom of this file) -->
@@ -297,10 +376,37 @@ svg{display:block;width:100%;height:auto}
           <use href="#outline-fork-left" class="hit"/>
         </g>
       </svg>
+      <div class="tooltip" id="tooltip" hidden aria-hidden="true"></div>
     </div>
     <section class="panel" aria-live="polite" id="panel"></section>
   </div>
 </main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <!-- Project information -->
+    <div class="about"> Root Project
+      <h2>About this project</h2>
+      <p>
+        This project was done in the context of ...
+      </p>
+    </div>
+
+    <!-- Logo and company name -->
+    <a class="brand" href="https://www.your-company.com">
+      <img src="KiT_Logo.png" alt="" width="44" height="44">
+      <span>Your Company Name</span>
+    </a>
+
+    <!-- Contact information / Tel probably not needed, we can get rid -->
+    <address class="contact">
+      <a href="mailto:name@your-company.com">name@your-company.com</a>
+      <a href="tel:+31000000000">+31 00 000 0000</a> 
+      <a href="https://www.your-company.com">your-company.com</a>
+    </address>
+  </div>
+  <p class="legal">© 2026 Your Company Name</p>
+</footer>
 <!-- ============================================================
      CONTENT: edit the texts here.
      The root naming starts from left to right, then the end is the stem name & leaves.
@@ -310,23 +416,30 @@ var DATA = {
   "taproot": {
     title: "Unassigned", /* Not sure this one is needed, we can delete if not */
     group: "root",
-    color: "#e03131",   /* red */
-    text:  "The thick main root grows straight down from the base of the stem. It anchors the plant and reaches deep water that shallow roots can’t get to.",
+    color: "#3c096c",   /* dark purple */
+    text:  "Interdum et malesuada fames ac ante ipsum primis in faucibus. Nam cursus iaculis nulla at pellentesque. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Curabitur in tempor nulla. Nulla vehicula sollicitudin neque in porttitor. Sed sodales diam ex, id mollis neque maximus sed. Duis tristique non justo ornare maximus.",
+    images: [
+    { src: "carrot.png", alt: "A carrot, which is a taproot", caption: "A carrot is a taproot." },
+    { src: "tree.png", alt: "Oak seedling with a long taproot", caption: "An oak seedling." }
+  ],/* to add if we want to have pictures */
     fact:  "Carrots and beets are taproots. The plant stores sugar in them, and we eat it."
   },
 
   "lat-left": {
     title: "Origin of KIT",
     group: "root",
-    color: "#f6f8f1", /* white */
+    color: "#dc2f02", /* dark orange*/
     text:  "A lateral root branches sideways from the main root close to the stem. It spreads the plant’s grip through the soil and collects water near the surface.",
+    images: [
+    { src: "carrot.png", alt: "A carrot, which is a taproot", caption: "A carrot is a taproot." },
+  ],
     fact:  "Lateral roots start deep inside the parent root and push out through its outer layers."
   },
 
   "branch-left": {
     title: "Lorentz Centre",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#e85d04", /* orange */
     text:  "A thinner root that branches off the lateral root. Each branching adds more surface for absorbing water and minerals.",
     fact:  "The more a root branches, the more soil it touches."
   },
@@ -334,7 +447,7 @@ var DATA = {
   "tip-left": {
     title: "Reaching Out",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#f48c06", /* orange */
     text:  "The tip is where the root grows. New cells form just behind it, and the root pushes forward through the soil.",
     fact:  "Most root growth happens in the last few millimetres."
   },
@@ -342,7 +455,7 @@ var DATA = {
   "fork-left": {
     title: "Initial Goals",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#faa307", /* light orange */
     text:  "Roots fork again and again, so each branch can explore a new patch of soil.",
     fact:  "A plant can keep growing new fine roots all season."
   },
@@ -350,7 +463,7 @@ var DATA = {
   "mid-left": {
     title: "My Internship at KIT",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#0096c7", /* blue */
     text:  "What I did during my internship is...",
     fact:  "If we want to add any small bites of information but not needed"
   },
@@ -358,7 +471,7 @@ var DATA = {
   "fork-low-left": {
     title: "KIT Columbia 2025",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#5a189a", /* purple */
     text:  "Near the bottom the taproot splits. The left fork carries the plant’s reach deeper.",
     fact:  "Deep roots help a plant survive dry spells."
   },
@@ -366,7 +479,7 @@ var DATA = {
   "fork-low-right": {
     title: "KIT Brazil 2026",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#7b2cbf", /* purple */
     text:  "The right fork of the split taproot. Together the two forks take the main root further down.",
     fact:  "Roots grow around stones rather than through them."
   },
@@ -374,7 +487,7 @@ var DATA = {
   "fine-inner": {
     title: "Methodology",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#9d4edd", /* light purple */
     text:  "A thin root that grows down beside the taproot. Fine roots like this do most of the absorbing of water.",
     fact:  "Fine roots are renewed often, sometimes within weeks."
   },
@@ -382,7 +495,7 @@ var DATA = {
   "fine-outer": {
     title: "Relevant Concepts",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#c77dff", /* ligthess purple */
     text:  "A second thin root, growing further out. Spacing roots apart lets the plant draw from more soil.",
     fact:  "Roots of neighbouring plants can overlap and compete for water."
   },
@@ -390,7 +503,7 @@ var DATA = {
   "branch-right": {
     title: "Collaborations & Funding",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#ff8fab", /* pink because still link to KIT but not directly?*/
     text:  "A branch growing off the main root toward the right, spreading the root system sideways.",
     fact:  "Branches often form where the soil is richer in nutrients."
   },
@@ -398,15 +511,16 @@ var DATA = {
   "lat-right": {
     title: "Sources",
     group: "root",
-    color: "#e03131", /* red */
+    color: "#ffc300", /* yellow */
     text:  "The long root on the right grows far sideways. Notice the bend: roots change direction when they meet an obstacle.",
-    fact:  "Lateral roots can reach well beyond the width of the plant above ground."
+    fact:  "Lateral roots can reach well beyond the width of the plant above ground.",
+    link: "sources.html" /* link to the external pages, if the file name changes, this needs to be changed*/
   },
 
   "stem": {
     title: "Unassigned", /* Not sure this one is needed, we can delete if not */
     group: "shoot",
-    color: "#e03131", /* red */
+    color: "#2e3d17", /* dark green */
     text:  "The stem holds the leaves up to the light. Inside, narrow tubes carry water and minerals up and sugars down.",
     fact:  "The stem connects the roots to the leaves."
   },
@@ -414,7 +528,7 @@ var DATA = {
   "leave-right": {
     title: "Project Ideas",
     group: "shoot",
-    color: "#e03131", /* red */
+    color: "#62824a", /* green */
     text:  "Leaves catch sunlight. They use it to turn water and carbon dioxide into sugar, which feeds the whole plant, roots included.",
     fact:  "The roots depend on the leaves for energy, and the leaves depend on the roots for water."
   },
@@ -422,7 +536,7 @@ var DATA = {
   "leave-left": {
     title: "Moving Forward",
     group: "shoot",
-    color: "#e03131", /* red */
+    color: "#a0ca87", /* green */
     text:  "Leaves catch sunlight. They use it to turn water and carbon dioxide into sugar, which feeds the whole plant, roots included.",
     fact:  "The roots depend on the leaves for energy, and the leaves depend on the roots for water."
   },
@@ -430,7 +544,7 @@ var DATA = {
   "young-leaf": {
     title: "Upcoming Workshops",
     group: "shoot",
-    color: "#e03131", /* red */
+    color: "#c8efb6", /* light green */
     text:  "A smaller, newer leaf. It is still growing and will unfold to full size.",
     fact:  "New leaves form at the growing tip of the stem."
   }
@@ -452,22 +566,43 @@ var DATA = {
       }).join("") + '</div>';
   }
   var cur = null;
+  function imagesHTML(id){
+  var list = DATA[id].images || [];
+  return '<div class="gallery">' + list.map(function(im){
+    return '<figure><img src="' + im.src + '" alt="' + im.alt + '">' +
+           (im.caption ? '<figcaption>' + im.caption + '</figcaption>' : '') + '</figure>';
+  }).join("") + '</div>';
+}
+
+// Adds a "Read more" link when a part has a link in DATA
+function moreHTML(id){
+  var d = DATA[id];
+  if (!d.link) return "";
+  return '<p><a class="more" href="' + d.link + '">' + (d.linkLabel || "Read more") + ' <span aria-hidden="true">→</span></a></p>';
+}
+
   function render(){
     var head = cur
-      ? '<h2>' + DATA[cur].title + '</h2><p>' + DATA[cur].text + '</p><p class="fact">' + DATA[cur].fact + '</p>'
-      : '<h2>Select a part</h2><p class="hint">Click or tap the drawing, or choose from the list below.</p>';
+      ? '<h2>' + DATA[cur].title + '</h2><p>' + DATA[cur].text + '</p>' + imagesHTML(cur) +'</p><p class="fact">' + DATA[cur].fact + '</p>' + moreHTML(cur) + '</p>'
+      : '<h2>Select a part</h2><p class="hint">Click or tap the drawing.</p>';
     panel.innerHTML = head + '<div class="chips">' + group("root") + group("shoot") + '</div>';
     Array.prototype.forEach.call(panel.querySelectorAll("button"), function(b){
       b.addEventListener("click", function(){ select(b.getAttribute("data-id")); });
     });
   }
   function select(id){
+    document.querySelector(".plate").classList.remove("hint");
     cur = id;
     spots.forEach(function(g){
       var on = g.getAttribute("data-id") === id;
       g.classList.toggle("active", on);
       g.setAttribute("aria-pressed", on ? "true" : "false");
     });
+
+  spots.forEach(function(g, i){
+  g.style.setProperty("--i", i);
+  });
+  
     render();
   }
   spots.forEach(function(g){
@@ -478,6 +613,41 @@ var DATA = {
   });
   spots.forEach(function(g){
   g.style.setProperty("--spot", DATA[g.getAttribute("data-id")].color);
+});
+var plate = document.querySelector(".plate");
+var tooltip = document.getElementById("tooltip");
+function showTip(g, x, y){
+  var d = DATA[g.getAttribute("data-id")];
+  tooltip.textContent = d.title;
+  tooltip.style.setProperty("--spot", d.color || "");
+  tooltip.hidden = false;
+  moveTip(x, y);
+}
+function moveTip(x, y){
+  var r = plate.getBoundingClientRect();
+  var w = tooltip.offsetWidth, h = tooltip.offsetHeight;
+  var left = x - r.left + 14, top = y - r.top + 14;
+  if (left + w > r.width - 4)  left = x - r.left - w - 14;   // flip to the left near the right edge
+  if (top + h > r.height - 4)  top  = y - r.top - h - 14;    // flip upward near the bottom
+  tooltip.style.left = left + "px";
+  tooltip.style.top  = top + "px";
+}
+function hideTip(){ tooltip.hidden = true; }
+spots.forEach(function(g){
+  g.addEventListener("pointerenter", function(e){
+    if (e.pointerType !== "touch") showTip(g, e.clientX, e.clientY);
+  });
+  g.addEventListener("pointermove", function(e){
+    if (!tooltip.hidden) moveTip(e.clientX, e.clientY);
+  });
+  g.addEventListener("pointerleave", hideTip);
+
+  // keyboard users: show the label when a part is focused
+  g.addEventListener("focus", function(){
+    var b = g.getBoundingClientRect();
+    showTip(g, b.left + b.width / 2, b.top + b.height / 2);
+  });
+  g.addEventListener("blur", hideTip);
 });
   render();
 })();
