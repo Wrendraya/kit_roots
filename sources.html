@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sources: the right lateral root</title>
+<style>
+/* Same colours as the main page, light and dark */
+:root{
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+  --page:#e9eee1; --ink:#1f2a1c; --muted:#56624f; --panel:#f6f8f1; --line:#c5cdb8; --accent:#e8892b; --focus:#1f2a1c;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--page:#101710;--ink:#e8eedd;--muted:#a3b098;--panel:#18221a;--line:#2f3d2f;--accent:#f4b04a;--focus:#e8eedd}
+}
+:root[data-theme="dark"]{color-scheme:dark;--page:#101710;--ink:#e8eedd;--muted:#a3b098;--panel:#18221a;--line:#2f3d2f;--accent:#f4b04a;--focus:#e8eedd}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+
+/* Link back to the drawing */
+.back{display:inline-block;margin-bottom:24px;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:1px}
+.back:hover{background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.back:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.1;margin:0 0 10px}
+.lede{margin:0 0 32px;color:var(--muted);font-size:1.1rem}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:1.5rem;line-height:1.2;margin:40px 0 10px}
+p{margin:0 0 16px}
+.fact{border-left:3px solid var(--accent);padding-left:14px;color:var(--muted)}
+
+/* Pictures with captions */
+figure{margin:24px 0}
+figure img{display:block;width:100%;height:auto;border-radius:4px}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+
+/* List of sources */
+.refs{padding-left:20px;margin:0}
+.refs li{margin-bottom:10px}
+.refs a{color:var(--ink)}
+.refs a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Footer */
+.site-footer{
+  background:var(--panel);
+  border-top:1px solid var(--line);
+  margin-top:24px;
+}
+.site-footer__inner{
+  max-width:1000px; margin:0 auto; padding:28px 20px 16px;
+  display:grid; gap:24px 40px;
+  grid-template-columns:1fr;
+}
+@media (min-width:820px){
+  .site-footer__inner{grid-template-columns:minmax(0,1.4fr) auto auto; align-items:start}
+}
+.site-footer .about h2{
+  font-family:Georgia,"Times New Roman",serif; font-weight:500;
+  font-size:1.2rem; margin:0 0 8px;
+}
+.site-footer .about p{margin:0; color:var(--muted); max-width:60ch}
+.site-footer .brand{
+  display:flex; align-items:center; gap:12px;
+  color:var(--ink); text-decoration:none;
+  font-family:Georgia,"Times New Roman",serif; font-size:1.2rem;
+}
+.site-footer .brand img{display:block; height:44px; width:auto}
+.site-footer .contact{
+  display:flex; flex-direction:column; gap:6px;
+  font-style:normal; font-size:.95rem;
+}
+.site-footer .contact a{color:var(--muted); text-decoration:none}
+.site-footer .contact a:hover{color:var(--ink); text-decoration:underline}
+.site-footer a:focus-visible{outline:2px solid var(--focus); outline-offset:3px}
+.site-footer .legal{
+  max-width:1000px; margin:0 auto; padding:12px 20px 24px;
+  font-size:.85rem; color:var(--muted);
+  border-top:1px solid var(--line);
+}
+
+</style>
+</head>
+<body>
+<main>
+
+  <!-- Change "index.html" to the name of your drawing page -->
+  <a class="back" href="Root_Main.html">← Back to the drawing</a>
+
+  <article>
+    <h1>The right lateral root</h1>
+    <p class="lede">
+      Replace this with a one- or two-sentence summary of what this page covers.
+    </p>
+
+    <h2>First section</h2>
+    <p>
+      Write the full text here. Add as many paragraphs as you need. Each
+      <code>&lt;p&gt;</code> is one paragraph.
+    </p>
+    <p>
+      A second paragraph. Placeholder text for you to replace.
+    </p>
+
+    <!-- A picture with a caption. Replace the file name and the texts. -->
+    <!--
+    <figure>
+      <img src="images/example.jpg" alt="Describe the picture for screen readers">
+      <figcaption>Caption for the picture.</figcaption>
+    </figure>
+    -->
+
+    <h2>Second section</h2>
+    <p>
+      More text. Use a new <code>&lt;h2&gt;</code> heading for each section.
+    </p>
+
+    <p class="fact">
+      A highlighted note or fun fact, in the same style as the drawing page.
+    </p>
+
+    <h2>Sources</h2>
+    <ol class="refs">
+      <li>Author, <em>Title of the book or article</em>, year. <a href="https://example.com">Link</a></li>
+      <li>Author, <em>Title of the book or article</em>, year.</li>
+    </ol>
+  </article>
+
+  <footer class="site-footer">
+  <div class="site-footer__inner">
+
+    <!-- Project information -->
+    <div class="about">
+      <h2>About this project</h2>
+      <p>
+        Write two or three sentences here about the project: who it is for,
+        what it teaches, and who made it.
+      </p>
+    </div>
+
+    <!-- Logo and company name -->
+    <a class="brand" href="https://www.your-company.com">
+      <img src="KIT_logo.png" alt="" width="44" height="44">
+      <span>Your Company Name</span>
+    </a>
+
+    <!-- Contact information -->
+    <address class="contact">
+      <a href="mailto:name@your-company.com">name@your-company.com</a>
+      <a href="tel:+31000000000">+31 00 000 0000</a>
+      <a href="https://www.your-company.com">your-company.com</a>
+    </address>
+
+  </div>
+
+  <p class="legal">© 2026 Your Company Name</p>
+</footer>
+
+</main>
+</body>
+</html>
