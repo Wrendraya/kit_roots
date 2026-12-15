@@ -69,6 +69,7 @@ svg{display:block;width:100%;height:auto}
 .panel figure{margin:0}
 .panel img{display:block; width:100%; height:auto; border-radius:4px}
 .panel figcaption{font-size:.85rem; color:var(--muted); margin-top:6px}
+
 /*This is about the footer of the page*/
 .site-footer{
   background:var(--panel);
@@ -81,19 +82,20 @@ svg{display:block;width:100%;height:auto}
   grid-template-columns:1fr;
 }
 @media (min-width:820px){
-  .site-footer__inner{grid-template-columns:minmax(0,1.4fr) auto auto; align-items:start}
+  .site-footer__inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; align-items:center}
 }
 .site-footer .about h2{
   font-family:Georgia,"Times New Roman",serif; font-weight:500;
   font-size:1.2rem; margin:0 0 8px;
 }
 .site-footer .about p{margin:0; color:var(--muted); max-width:60ch}
-.site-footer .brand{
-  display:flex; align-items:center; gap:12px;
-  color:var(--ink); text-decoration:none;
-  font-family:Georgia,"Times New Roman",serif; font-size:1.2rem;
+.site-footer .brand{order:3; justify-self: end;}
+.site-footer .brand img{
+  display:block;
+  width:260px;        /* the size you want on screen */
+  max-width:100%;     /* shrinks on small screens */
+  height:auto;
 }
-.site-footer .brand img{display:block; height:44px; width:auto}
 .site-footer .contact{
   display:flex; flex-direction:column; gap:6px;
   font-style:normal; font-size:.95rem;
@@ -392,19 +394,11 @@ svg{display:block;width:100%;height:auto}
         It is meant for browsing and learning about the origins, projects and hopes of the KiT initiative.
       </p>
     </div>
-
     <!-- Logo and company name -->
-    <a class="brand" href="https://www.your-company.com">
-      <img src="KiT_Logo.png" alt="" width="44" height="44">
-      <span>Your Company Name</span>
+    <a class="brand" href="https://www.your-company.com"> <!-- Here we can add the link the KiT website or something -->
+      <img src="KiT_Logo.png"> 
     </a>
-
-    <!-- Contact information / Tel probably not needed, we can get rid (yes, I agree) -->
-    <address class="contact">
-      <a href="https://www.your-company.com">your-company.com</a>
-    </address>
   </div>
-  <p class="legal">© 2026 "Knowledges in Terra"</p>
 </footer>
 <!-- ============================================================
      CONTENT: edit the texts here.
