@@ -5,18 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Roots KIT</title>
 <style>
-/* This part focused on the colour scheme depending on dark or light mode, it's just extra*/
-/* This is just a text */
+/* This part focused on the colour scheme of the page (no more light or dark mode)*/
 :root{
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
-  --page:#e9eee1; --ink:#1f2a1c; --muted:#50505075; --panel:#f6f8f1; --line:#c5cdb8; --accent:#7bbf86; --focus:#1f2a1c;
+  color-scheme:dark;
+  --page:#101710; --ink:#e8eedd; --muted:#a3b098; --panel:#18221a; --line:#2f3d2f;
+  --accent:#f4b04a; --focus:#e8eedd; 
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){color-scheme:dark;--page:#101710;--ink:#e8eedd;--muted:#a3b098;--panel:#18221a;--line:#2f3d2f;--accent:#3232f9;--focus:#e8eedd}
-}
-:root[data-theme="dark"]{color-scheme:dark;--page:#101710;--ink:#e8eedd;--muted:#a3b098;--panel:#18221a;--line:#2f3d2f;--accent:#3232f9;--focus:#e8eedd}
-*,*::before,*::after{box-sizing:inherit}
 /*This part is about the layout of the page*/
 html{height:100%}
 body{margin:0;min-height:100%;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
@@ -115,7 +110,7 @@ svg{display:block;width:100%;height:auto}
 }
 
 .plate.hint .spot .shape{
-  animation:hint-pulse 1.4s ease-in-out 3;      /* pulses 3 times */
+  animation:hint-pulse 1.4s ease-in-out 5;      /* pulses 3 times */
   animation-delay:calc(var(--i) * 0.15s);       /* each part starts a little later */
 }
 
@@ -433,8 +428,19 @@ var DATA = {
     title: "KiT Philosophy",
     group: "root",
     color: "#e85d04", /* orange */
-    text:  "A thinner root that branches off the lateral root. Each branching adds more surface for absorbing water and minerals.",
-    fact:  "The more a root branches, the more soil it touches."
+    text: [
+      {
+    text:  "Despite being an acronym for 'Knowledges in Terra', KiT is not meant to be read aloud as the letters K, I and T, but instead as kit. The idea is that as a collective, it could function as a survival kit for biodiversity. The initiative emerged in response to the need for revisiting human biodiversity relationships. Approaches rooted in single disciplines such as biology, do not sufficiently account for the interconnectedness of biodiversity, language, communities of practice and more, so it was necessary to form a collective to include more perspectives. KiT recognizes that science is not the only way of producing knowledge, and knowledge institutions such as Leiden University do not need to only do 'science'.",
+    quote: "<strong> “We need to learn to think together.” </strong>"
+    },
+   {
+    text: "Interdisciplinary collaboration can be difficult, and requires sensitivity and respect, which is why the spoken word and listening is prioritised while writing is secondary. The idea is to find a way to work together which holds space for difference and breaks down perceived boundaries between various “ways of knowing”, for example to understand how knowledge on biodiversity gets produced. Experimentation and voluntary attendance allow for a participation rooted in genuine interest and passion. This also means that Kit is not an initiative oriented towards concrete output, which sometimes raises questions about the point of workshops and gatherings, and to which there is no clear answer.",
+    quote: "<strong> “Putting life at the centre of things.” </strong>"
+   },
+   {
+    text: "Another aspect of KiT philosophy is that humans are included when speaking about nature, and there is a holistic, biocentric understanding of life on this planet. Producing knowledge about the environment is a situated process, which means it is important to become immersed in the nature that is talked about, to be “in Terra”. On an interpersonal level, this also means immersing oneself in (one of) the language(s) spoken in the area and staying conscious of the way that different languages have different worldviews."
+   }
+  ]
   },
 
   "tip-left": {
@@ -457,8 +463,7 @@ var DATA = {
     title: "My Internship at KIT",
     group: "root",
     color: "#0096c7", /* blue */
-    text:  "I study Cultural Anthropology in Leiden, and am interested in environmental issues, societal trends and how our belief systems are built up. During a minor market in the summer of 2026, I met Paco Barona-Gomez as I was interested in the biodiversity minor he was going to teach. When asked what I am interested in, I replied “kind of everything”, which Paco said was perfect as he is part of a group which is kind of everything. Shortly after, I began my internship at KiT under the supervision of Paco and Natalia Donner. The goal was to get a better understanding of the internal dynamics of KiT through ethnographic research, which many of you probably know from my emails. It involved arranging meetings with different members of KiT, getting an insight onto their perspectives on the group, the methodology and future plans, and carefully coding and analysing what came up. Paralell to this interactive site, I worked on an article, which we refer to as the “Ethnography of KiT”, which I will share once I am done reviewing literature. While this was a great way for me to practice the research methods I am learning in my Bachelor, I also hoped to get to know more about biology research, and sneaked my way into some excursions and lab practicals, including a visit to the botanical gardens in Amsterdam, some microbial lab practicals, a book talk by Rob Dunn who wrote “A Natural History of the Future”, and a day of learning how to prepare petri dishes with media for future experiments.",
-    fact:  "Yulan helped out a lot during lab work"
+    text:  "I study Cultural Anthropology in Leiden, and am interested in environmental issues, societal trends and how our belief systems are built up. During a minor market in the summer of 2026, I spoke to Paco Barona-Gomez as I was curious about the biodiversity minor he was going to teach. When asked what I am interested in, I replied “kind of everything”, which Paco said was perfect as he is part of a group which is a little bit of everything. Shortly after, I began my internship at KiT under the supervision of Paco and Natalia Donner. The goal was to get a better understanding of the internal dynamics of KiT through ethnographic research, which many of you probably know from my emails. It involved arranging meetings with different members, getting an insight onto their perspectives on the group, the methodology and future plans, and carefully coding and analysing what came up. In addition to this interactive site, I worked on an article, which we refer to as the “Ethnography of KiT”, which will be shared once I am done reviewing literature. While conducting this research was a great way for me to practice the methods I am learning in my Bachelor, I hoped to get to know more about biology research, and joined some sessions of the minor “Biodiversity and the Anthropocene”. This included a microbial biodiversity lab practical, an excursion to the botanical gardens in Amsterdam, a lecture and discussion with Rob Dunn on his book “A Natural History of the Future”, and learning how to prepare petri dishes with media for future experiments.",
   },
 
   "fork-low-left": {
@@ -574,9 +579,29 @@ function moreHTML(id){
   return '<p><a class="more" href="' + d.link + '">' + (d.linkLabel || "Read more") + ' <span aria-hidden="true">→</span></a></p>';
 }
 
+// Turns the text of a part into paragraphs, each with an optional source line
+function paragraphsHTML(text){
+  var list = Array.isArray(text) ? text : [text];
+  return list.map(function(item){
+    if (typeof item === "string") item = { text: item };
+    var html = '<p>' + item.text + '</p>';
+    if (item.quote) {
+      var label = item.url ? '<a href="' + item.url + '">' + item.quote + '</a>' : item.quote;
+      html += '<p class="source">' + label + '</p>';
+    }
+    return html;
+  }).join("");
+}
+
+// Shows the fun fact only when the part has one
+function factHTML(id){
+  var f = DATA[id].fact;
+  return f ? '<p class="fact">' + f + '</p>' : "";
+}
+
   function render(){
     var head = cur
-      ? '<h2>' + DATA[cur].title + '</h2><p>' + DATA[cur].text + '</p>' + imagesHTML(cur) +'</p><p class="fact">' + DATA[cur].fact + '</p>' + moreHTML(cur) + '</p>'
+      ? '<h2>' + DATA[cur].title + '</h2><p>' + paragraphsHTML(DATA[cur].text) + '</p>' + imagesHTML(cur) +'</p><p class="fact">' + factHTML(cur) + '</p>' + moreHTML(cur) + '</p>'
       : '<h2>Select a part</h2><p class="hint">Click or tap the drawing.</p>';
     panel.innerHTML = head + '<div class="chips">' + group("root") + group("shoot") + '</div>';
     Array.prototype.forEach.call(panel.querySelectorAll("button"), function(b){
